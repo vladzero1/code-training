@@ -1,31 +1,37 @@
-function longestConsecutive(nums: number[]): number {
-
-    if (nums.length == 0) return 0;
-
-    const set = new Set(nums)
-    let maxLength = 1;
-    // key = num, value = maxlength
-    const dp = new Map()
-    for (const num of nums) {
-        set.add(num);
-        let length = 1;
-        while (set.has(num + length)) {
-            if (dp.has(num + length)) {
-                length = length + dp.get(num + length);
-                break;
-            }
-
-            length++;
-        }
-        maxLength = Math.max(maxLength, length);
-        dp.set(num, length);
+function isPalindrome(s: string): boolean {
+    function isAlphaNumeric(s: string) {
+        return !/[^a-z0-9A-Z\d]/i.test(s);
     }
 
-    return maxLength;
+    if (s.length === 0) return false
+
+    let left = 0;
+    let right = s.length - 1;
+    while (left < s.length / 2) {
+        let leftPtr = s[left]!
+        if (!isAlphaNumeric(leftPtr)) {
+            left++;
+            continue
+        }
+        let rightPtr = s[right]!
+        if (!isAlphaNumeric(rightPtr)) {
+            right--;
+            continue
+        }
+
+        if (leftPtr.toLowerCase() === rightPtr.toLowerCase()) {
+            left++;
+            right--;
+            continue
+        }
+
+        return false;
+    }
+
+    return true
 }
 
-
-// console.log(longestConsecutive([0, 3, 2, 5, 4, 6, 1, 1]))
-// console.log(longestConsecutive([2,20,4,10,3,4,5]))
-console.log(longestConsecutive([5, 3, 4, 2]))
-// console.log(longestConsecutive([]))
+console.log(isPalindrome("Was it a car or a cat I saw?"))
+console.log(isPalindrome("cac"))
+console.log(isPalindrome("cat"))
+console.log(isPalindrome(""))
