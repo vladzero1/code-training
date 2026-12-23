@@ -1,37 +1,21 @@
-function isPalindrome(s: string): boolean {
-    function isAlphaNumeric(s: string) {
-        return !/[^a-z0-9A-Z\d]/i.test(s);
+function twoSum(numbers: number[], target: number): number[] {
+    let leftIdx = 0;
+    let rightIdx = numbers.length - 1;
+    let sum = numbers[leftIdx]! + numbers[rightIdx]!;
+    while (target !== sum) {
+        if (sum > target){
+            rightIdx--;
+            sum = numbers[leftIdx]! + numbers[rightIdx]!;
+            continue;
+        }
+        if (sum < target){
+            leftIdx++;
+            sum = numbers[leftIdx]! + numbers[rightIdx]!;
+            continue;
+        }
     }
 
-    if (s.length === 0) return false
-
-    let left = 0;
-    let right = s.length - 1;
-    while (left < s.length / 2) {
-        let leftPtr = s[left]!
-        if (!isAlphaNumeric(leftPtr)) {
-            left++;
-            continue
-        }
-        let rightPtr = s[right]!
-        if (!isAlphaNumeric(rightPtr)) {
-            right--;
-            continue
-        }
-
-        if (leftPtr.toLowerCase() === rightPtr.toLowerCase()) {
-            left++;
-            right--;
-            continue
-        }
-
-        return false;
-    }
-
-    return true
+    return [leftIdx+1, rightIdx+1]
 }
 
-console.log(isPalindrome("Was it a car or a cat I saw?"))
-console.log(isPalindrome("cac"))
-console.log(isPalindrome("cat"))
-console.log(isPalindrome(""))
+console.log(twoSum([1, 2, 3, 4], 3))
