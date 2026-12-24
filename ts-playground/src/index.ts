@@ -1,21 +1,51 @@
-function twoSum(numbers: number[], target: number): number[] {
-    let leftIdx = 0;
-    let rightIdx = numbers.length - 1;
-    let sum = numbers[leftIdx]! + numbers[rightIdx]!;
-    while (target !== sum) {
-        if (sum > target){
-            rightIdx--;
-            sum = numbers[leftIdx]! + numbers[rightIdx]!;
-            continue;
-        }
-        if (sum < target){
-            leftIdx++;
-            sum = numbers[leftIdx]! + numbers[rightIdx]!;
-            continue;
-        }
-    }
+function threeSum(nums: number[]): number[][] {
+    const sortedNums = [...nums].sort((a, b) => a - b);
 
-    return [leftIdx+1, rightIdx+1]
+    const answer: number[][] = []
+    for (let i = 0; i < sortedNums.length; i++) {
+        let curr = sortedNums[i]!;
+        let prev = sortedNums[i - 1];
+
+        // since the lowest number is positive, may skip due to no possibility to get 0
+        if (curr > 0) break;
+
+        // will skip for duplicate value
+        if (i > 0 && curr == prev) {
+            continue
+        }
+
+        let leftIdx = i + 1;
+        let rightIdx = sortedNums.length - 1;
+
+        while (leftIdx < rightIdx) {
+            const left = sortedNums[leftIdx]!;
+            const right = sortedNums[rightIdx]!;
+            const sum = curr + left + right
+            if (sum > 0) {
+                rightIdx--;
+                continue;
+            }
+
+            if (sum < 0) {
+                leftIdx++;
+                continue;
+            }
+            if (sum === 0) {
+                answer.push([curr, left, right])
+                leftIdx++;
+                rightIdx--;
+                // skip duplicate mid when we move and it have the same val;
+                while (leftIdx < rightIdx && sortedNums[leftIdx] === sortedNums[leftIdx - 1]) {
+                    leftIdx++;
+                }
+            }
+        }
+        leftIdx++;
+    }
+    return answer;
 }
 
-console.log(twoSum([1, 2, 3, 4], 3))
+// sorted ->[-4, -1,-1, 0, 1, 2]
+// p p s p s s
+console.log(threeSum([-1, 0, 1, 2, -1, -4]))
+console.log(threeSum([-4, -1, 0, 1, 2]))
